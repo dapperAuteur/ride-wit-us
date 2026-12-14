@@ -51,7 +51,7 @@ describe("class_notify_signup confirmation email", () => {
 
     expect(text).toContain(`Resubmit any time at ${SITE_URL}/tune-in `);
     expect(text).not.toContain("ridewitus.witus.online");
-    expect(text).not.toMatch(/[–—]/);
+    expect(text).not.toMatch(/[\u2013\u2014]/);
     expect(text.trimEnd().endsWith("RideWitUS")).toBe(true);
   });
 });

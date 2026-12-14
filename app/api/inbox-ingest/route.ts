@@ -9,7 +9,7 @@ import {
   type GeneralContactPayload,
   type HostListenPartyPayload,
 } from "@/lib/inbox-forms";
-import { APP_NAME } from "@/lib/site-meta";
+import { APP_NAME, SITE_URL } from "@/lib/site-meta";
 import { episodeBySlug } from "@/lib/curriculum/episodes";
 import { seasonOf } from "@/lib/curriculum/season-colors";
 
@@ -78,7 +78,7 @@ async function handleClassNotify(p: ClassNotifyPayload): Promise<MailgunResult[]
   const subscriberEmail = sendMail({
     to: p.email,
     subject: `${APP_NAME} — confirmed: ${summary}`,
-    text: `${greeting}\n\nWe'll let you know when ${summary} ${p.selected_all || (p.selected_episodes?.length ?? 0) > 1 ? "go" : "goes"} live.\n\nYou subscribed to:\n${summary}\n\nResubmit any time at https://ridewitus.witus.online/tune-in to update what you want notified about.\n\n— RideWitUS`,
+    text: `${greeting}\n\nWe'll let you know when ${summary} ${p.selected_all || (p.selected_episodes?.length ?? 0) > 1 ? "go" : "goes"} live.\n\nYou subscribed to:\n${summary}\n\nResubmit any time at ${SITE_URL}/tune-in to update what you want notified about.\n\n- ${APP_NAME}`,
     replyTo: getBamNotifyEmail(),
   });
 
